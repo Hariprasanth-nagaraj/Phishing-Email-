@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Phishing Email Detection with Adaptive Micro-Learning - Interactive Demo">
+    <title>Phishing Email Detection - Adaptive Learning Demo</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🛡️ Phishing Email Detection</h1>
+        <p class="subtitle">Adaptive Micro-Learning Demo</p>
+        <p class="description">Test email classification and watch the model learn from your feedback in real-time</p>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Example Emails Section -->
+        <section id="examples" class="card">
+            <h2>📧 Quick Examples</h2>
+            <p class="section-description">Click an example to test the system instantly</p>
+            <div class="example-buttons" id="example-buttons">
+                <button class="example-btn phishing-example" data-email="URGENT: Your account has been compromised!
+
+Dear Valued Customer,
+
+We have detected suspicious activity on your account. Your account will be SUSPENDED within 24 hours unless you verify your identity immediately.
+
+Click here to verify now: http://secure-bank-verify.suspicious-site.com/login
+
+If you do not respond within 24 hours, your account will be permanently closed and all funds will be frozen.
+
+This is an automated security alert. Do not reply to this email.
+
+Security Team
+Online Banking Services">
+                    <span class="example-label">🚨 Example 1: Phishing</span>
+                    <span class="example-preview">Urgent account verification request...</span>
+                </button>
+
+                <button class="example-btn phishing-example" data-email="Congratulation! You have won $1,000,000
+
+Dear Lucky Winner,
+
+You email address has been randomly selected in our annual lottery draw. You are now entitled to claim $1,000,000 USD.
+
+To claim your prize, please send us:
+- Full name
+- Address  
+- Phone number
+- Bank account details
+- Copy of ID
+
+Send information to: claims@lottery-winner-2024.biz
+
+This offer expires in 48 hours. Act fast!
+
+Best regard,
+International Lottery Commission">
+                    <span class="example-label">🚨 Example 2: Phishing</span>
+                    <span class="example-preview">Lottery winner notification with poor grammar...</span>
+                </button>
+
+                <button class="example-btn legitimate-example" data-email="Monthly Team Meeting - Project Update
+
+Hi Team,
+
+I hope this email finds you well. I wanted to remind everyone about our monthly team meeting scheduled for next Tuesday, February 11th at 2:00 PM in Conference Room B.
+
+Agenda:
+- Q1 project status review
+- Resource allocation for Q2
+- Team feedback and suggestions
+- Upcoming deadlines
+
+Please review the attached project documents before the meeting and come prepared with any questions or concerns.
+
+If you cannot attend, please let me know by Friday so we can reschedule if needed.
+
+Best regards,
+Sarah Johnson
+Project Manager
+Tech Solutions Inc.
+sarah.johnson@techsolutions.com
+Office: (555) 123-4567">
+                    <span class="example-label">✅ Example 3: Legitimate</span>
+                    <span class="example-preview">Professional team meeting invitation...</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Email Input Section -->
+        <section id="input-section" class="card">
+            <h2>✍️ Test an Email</h2>
+            <p class="section-description">Paste or type email content below (max 5000 characters)</p>
+            <textarea 
+                id="email-input" 
+                placeholder="Paste email content here..."
+                rows="8"
+                maxlength="5000"
+            ></textarea>
+            <div class="char-counter">
+                <span id="char-count">0</span> / 5000 characters
+            </div>
+            <div class="button-group">
+                <button id="analyze-btn" class="btn btn-primary" disabled>
+                    <span class="btn-icon">🔍</span> Analyze Email
+                </button>
+                <button id="clear-btn" class="btn btn-secondary">
+                    <span class="btn-icon">🗑️</span> Clear
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="card" style="display: none;">
+            <h2>📊 Analysis Results</h2>
+            
+            <div id="prediction-display">
+                <!-- Prediction will be displayed here -->
+            </div>
+
+            <div id="confidence-bars">
+                <!-- Confidence bars will be displayed here -->
+            </div>
+
+            <div id="feedback-section">
+                <h3>Was this prediction correct?</h3>
+                <div class="feedback-buttons">
+                    <button id="feedback-yes" class="btn btn-success">
+                        <span class="btn-icon">✓</span> Yes, Correct
+                    </button>
+                    <button id="feedback-no" class="btn btn-danger">
+                        <span class="btn-icon">✗</span> No, Incorrect
+                    </button>
+                </div>
+            </div>
+
+            <div id="feedback-message"></div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="card">
+            <h2>📜 Session History</h2>
+            <p class="section-description">Recent predictions from this session</p>
+            <div id="history-list">
+                <p class="no-history">No predictions yet. Try analyzing an email above!</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Analyzing email...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
